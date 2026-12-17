@@ -2,7 +2,7 @@
 import {FormEvent,useState} from 'react';
 import {ArrowLeft,ArrowRight,CheckCircle2,Instagram,LockKeyhole,Mail,ShieldCheck} from 'lucide-react';
 import Link from 'next/link';
-import {createBrowserSupabase} from '@/lib/supabase-browser';
+
 
 export default function LoginPage(){
   const [email,setEmail]=useState('');
@@ -11,10 +11,10 @@ export default function LoginPage(){
   async function submit(e:FormEvent){
     e.preventDefault(); setLoading(true);setMessage('');
     try {
-      const supabase=createBrowserSupabase();
-      const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:`${window.location.origin}/auth/callback`}});
-      setMessage(error?error.message:'Check your inbox for your secure sign-in link.');
-    } catch {setMessage('Supabase is not configured. Follow the project README to set it up.');}
+      const res=await fetch('/api/auth/request-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
+      const data=await res.json();
+      setMessage(res.ok?data.message:(data.error||'Sign-in unavailable.'));
+    } catch {setMessage('Login service unavailable. Please try again.');}
     finally {setLoading(false);}
   }
   return <div className="login-shell">
@@ -23,7 +23,7 @@ export default function LoginPage(){
       <div className="brand-mark big-mark"><Instagram size={30}/></div>
       <span className="eyebrow">FOLLOW SCOPE / SECURE ACCESS</span>
       <h1>Welcome back.</h1>
-      <p className="login-subtitle">Sign in to your private workspace. Instagram connection happens separately through Meta authorization.</p>
+      <p className="login-subtitle">Access your private workspace without connecting Instagram or creating a Meta Business Portfolio.</p>
       <form onSubmit={submit} className="login-form">
         <label htmlFor="email">Your email address</label>
         <div className="login-input"><Mail size={18}/><input id="email" type="email" autoComplete="email" placeholder="you@example.com" value={email} required onChange={e=>setEmail(e.target.value)}/></div>

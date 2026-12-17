@@ -1,3 +1,13 @@
+# FollowScope v0.2 - no-Meta private review mode
+
+**Start here on your iPhone:** [IPHONE_UPDATE_v0.2.md](./IPHONE_UPDATE_v0.2.md)
+
+This release adds an owner-only Supabase email login, row-level-protected manual profile review queue, guided selection and review, and a new SQL migration. **No Meta Business Portfolio is necessary to use these features.** It does not retrieve Instagram follower username lists or automate unfollows. Every manual review entry is user-entered and is never labelled as a detected non-follower.
+
+Apply SQL migration `supabase/migrations/0002_manual_review_queue.sql` before deploying and set `FOLLOWSCOPE_OWNER_EMAIL`, `APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in Vercel.
+
+## Existing project documentation
+
 # FollowScope — Instagram Creator Dashboard
 
 **Status: runnable application scaffold + interactive standalone demo.**
