@@ -1,3 +1,11 @@
+# FollowScope v0.3 — relationship source readiness (Meta optional)
+
+See [UPGRADE_v0.3.md](UPGRADE_v0.3.md) for deployment to the correct private repository, SQL migration 0003, tests, and verification.
+
+**v0.3 implements a validated provider interface, atomic future snapshot storage, an authenticated sync-readiness page, and regression tests. No real Instagram relationship-list provider is enabled.** The app cannot detect real non-followers automatically until a permitted, complete data source is independently verified. Existing private login and manual review features remain intact.
+
+---
+
 # FollowScope v0.2 - no-Meta private review mode
 
 **Start here on your iPhone:** [IPHONE_UPDATE_v0.2.md](./IPHONE_UPDATE_v0.2.md)

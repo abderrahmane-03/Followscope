@@ -13,9 +13,10 @@ import {
 } from 'lucide-react';
 import type {AccountRecord} from '@/lib/accounts';
 import {LiveReviewQueue} from './live-review-queue';
+import {RelationshipSyncStatus} from './relationship-sync-status';
 
 type DisplayMode='demo'|'live';
-type Section='overview'|'nonfollowers'|'fans'|'mutual'|'queue'|'settings';
+type Section='overview'|'nonfollowers'|'fans'|'mutual'|'queue'|'sync'|'settings';
 type DisplayUser={username:string;name:string;bio:string;shade:string;relation:'nonfollowers'|'fans'|'mutual'};
 const sampleUsers:DisplayUser[]=[
   {username:'studio.meridian',name:'Meridian Studio',bio:'Creative studio · Design',shade:'lilac',relation:'nonfollowers'},
@@ -37,6 +38,7 @@ const NAV:{id:Section;label:string;icon:LucideIcon}[]=[
   {id:'fans',label:'Followers you don\'t follow',icon:ArrowDownLeft},
   {id:'mutual',label:'Mutual connections',icon:HeartHandshake},
   {id:'queue',label:'Unfollow review queue',icon:ListChecks},
+  {id:'sync',label:'Sync readiness',icon:RefreshCw},
   {id:'settings',label:'Settings',icon:Settings}
 ];
 function initials(name:string){return name.split(/\s+/).map(s=>s[0]||'').slice(0,2).join('').toUpperCase();}
@@ -147,9 +149,9 @@ export function Dashboard({mode,setup,account,userEmail,history,notice}:{
         {notice&&noticeText[notice]&&<div className={`status-banner ${notice==='instagram_connected'?'status-good':'status-warn'}`}><Info size={18}/>{noticeText[notice]}</div>}
         {syncMessage&&<div className="status-banner status-warn"><Info size={18}/>{syncMessage}<button onClick={()=>setSyncMessage('')} aria-label="Dismiss"><X size={16}/></button></div>}
 
-        <div className="page-intro"><div><div className="eyebrow"><span className="eyebrow-dot"/> CREATOR INTELLIGENCE</div><h1>{section==='settings'?'Your workspace settings.':section==='queue'?'Unfollow review queue.':section==='overview'?'Your circle, in focus.':section==='nonfollowers'?'Not following you back.':section==='mutual'?'Your mutual connections.':'Your one-way followers.'}</h1><p>{section==='settings'?'Account settings and data privacy controls.':section==='queue'?'A deliberate workflow. You stay in control of every action.':'Understand your audience and make more intentional connections.'}</p></div><div className="header-buttons"><Link href={isDemo?'/':'/demo'} className="button button-outline"><Sparkles size={16}/>{isDemo?'Go to workspace':'Explore demo'}</Link>{section!=='settings'&&(!setup.meta&&!isDemo?<button className="button button-primary" onClick={()=>navTo('queue')}><ListChecks size={16}/> Open review queue</button>:<button className="button button-primary" disabled={!canSync} onClick={syncNow}><RefreshCw size={16} className={syncing?'spin':''}/>{syncing?'Syncing…':'Sync metrics'}</button>)}</div></div>
+        <div className="page-intro"><div><div className="eyebrow"><span className="eyebrow-dot"/> CREATOR INTELLIGENCE</div><h1>{section==='sync'?'Data synchronization.':section==='settings'?'Your workspace settings.':section==='queue'?'Unfollow review queue.':section==='overview'?'Your circle, in focus.':section==='nonfollowers'?'Not following you back.':section==='mutual'?'Your mutual connections.':'Your one-way followers.'}</h1><p>{section==='sync'?'Transparent data access and validation status.':section==='settings'?'Account settings and data privacy controls.':section==='queue'?'A deliberate workflow. You stay in control of every action.':'Understand your audience and make more intentional connections.'}</p></div><div className="header-buttons"><Link href={isDemo?'/':'/demo'} className="button button-outline"><Sparkles size={16}/>{isDemo?'Go to workspace':'Explore demo'}</Link>{section!=='settings'&&(!setup.meta&&!isDemo?<button className="button button-primary" onClick={()=>navTo('queue')}><ListChecks size={16}/> Open review queue</button>:<button className="button button-primary" disabled={!canSync} onClick={syncNow}><RefreshCw size={16} className={syncing?'spin':''}/>{syncing?'Syncing…':'Sync metrics'}</button>)}</div></div>
 
-        {section==='settings'? <section className="settings-section">
+        {section==='sync'? <RelationshipSyncStatus demo={isDemo}/> : section==='settings'? <section className="settings-section">
           <div className="panel settings-panel"><div className="panel-heading"><div className="section-icon"><Instagram size={20}/></div><div><h3>Instagram connection</h3><p>Connect an eligible Creator or Business account through Meta.</p></div></div>
             <div className="settings-line"><span>Connection status</span><strong>{account?'Connected':isDemo?'Preview only':'Not connected'}</strong></div>
             <div className="settings-line"><span>Username</span><strong>{account?`@${account.username}`:'—'}</strong></div>

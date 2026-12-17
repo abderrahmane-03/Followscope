@@ -6,3 +6,5 @@ node_modules/
 *.log
 .DS_Store
 *.tsbuildinfo
+# Local update bundles are not source code.
+FollowScope_*_Update.zip
